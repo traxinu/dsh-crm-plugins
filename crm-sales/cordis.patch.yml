@@ -4,5 +4,5 @@
     - id: crm-sales
       name: '@traxinu/dsh-crm-sales'
       config:
-        baseUrl: 'https://your-crm.example.com'
+        baseUrl: 'https://www.unixart.top'
         rememberLogin: true

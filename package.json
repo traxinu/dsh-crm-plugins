@@ -1,6 +1,6 @@
 {
   "name": "dsh-crm-plugins",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "private": true,
   "type": "module",
   "description": "DSH CRM plugins: sales workbench and enterprise admin",

@@ -9,7 +9,7 @@
 | 销售工作台 | `@traxinu/dsh-crm-sales` | `SELLER` / `MANAGER` / `ADMIN` | 销售工作台 | 仪表盘、任务日历、商机看板、客户、联系人、合作伙伴 |
 | 企业管理 | `@traxinu/dsh-crm-enterprise-admin` | `ADMIN` | 企业管理 | 企业概览、团队成员、商机阶段、产品与分类 |
 
-本仓库只包含上述两个插件，不包含平台管理插件。插件只提供 DSH 的客户端页面与 Host 桥接，**不包含 CRM 业务后端**；需要连接到已启用 DSH 插件登录、并实现对应 `/api/v1/auth/dsh/...` 接口的 CRM 服务。
+本仓库只包含上述两个插件，不包含平台管理插件。插件默认连接到官方 CRM 服务 `https://www.unixart.top`，安装后直接使用已有 CRM 账号登录即可，无需自行部署或配置后端服务。Agent 功能使用 DSH 当前配置的模型。
 
 ## 安装
 
@@ -22,23 +22,21 @@ github:traxinu/dsh-crm-plugins#<40位完整commit>&path:crm-enterprise-admin
 
 也可以把同一个 spec 交给 `plugin_manager` 的 `install_bundle`。安装并启用后，左侧栏会出现对应入口。如果原来装了旧的本地 CRM 插件，建议先停用，避免同时出现两套入口与工具。
 
-## 配置
+## 配置与使用
 
-每个插件生成目录里的 `cordis.patch.yml` 带有示例配置，使用前把 `config.baseUrl` 改成你的在线 CRM 站点根地址（不带 `/api/v1`）：
+两个插件包内的 `cordis.patch.yml` 已经默认配置好官方 CRM 服务：
 
 ```yaml
-- insert:
-    - id: crm-sales
-      name: '@traxinu/dsh-crm-sales'
-      config:
-        baseUrl: 'https://your-crm.example.com'
-        rememberLogin: true
+config:
+  baseUrl: 'https://www.unixart.top'
+  rememberLogin: true
 ```
 
-- 生产环境必须使用 HTTPS。DSH 宿主默认只允许 HTTPS（本机 loopback 例外）；远程 `http://` 需要显式设置 `allowInsecureHttp: true`，登录页会发出明文传输警告。
-- 也可以用环境变量 `CRM_DSH_BASE_URL` 提供地址（`config.baseUrl` 优先）。
-- 默认 `rememberLogin: true` 会把登录凭据保存到 DSH 本机凭据存储，使刷新、DSH 重启或新 Peer 能自动恢复登录；退出登录会清除记录。设为 `false` 可关闭并清除这条持久记录。
-- 对应 CRM 服务端需启用 DSH 插件登录，并配置 `DSH_PLUGINS_ENABLED=true` 与至少 32 字节的随机 `SECRET_KEY`，否则登录会返回 503。
+安装并启用后**不需要修改后端地址**，直接使用 CRM 账号登录即可：
+
+- **销售工作台**：使用现有 CRM 销售账号登录（`SELLER` / `MANAGER` / `ADMIN`）。
+- **企业管理**：使用企业管理员账号登录；新企业可在登录页点击「注册企业」，提交后等待审核，审核通过后即可使用。
+- 默认 `rememberLogin: true` 会把登录凭据保存到 DSH 本机凭据存储，刷新或重启 DSH 后可自动恢复登录；退出登录会清除记录。
 - **企业注册审核**：企业管理工作台的登录页、注册页和待审核状态页会提示  
   `如需注册审核，联系traxinu@hotmail.com`。
 

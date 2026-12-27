@@ -10,6 +10,6 @@
 github:traxinu/dsh-crm-plugins#<40位完整commit>&path:crm-sales
 ```
 
-使用前请把 `cordis.patch.yml` 的 `config.baseUrl` 改成你的 HTTPS CRM 地址。
+插件默认已连接官方 CRM 服务 `https://www.unixart.top`，安装后直接使用 CRM 账号登录即可，无需修改后端地址。
 
 完整说明见 [docs/DETAIL.md](docs/DETAIL.md)。

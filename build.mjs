@@ -90,13 +90,10 @@ github:traxinu/dsh-crm-plugins#<40位完整commit>&path:${'{dir}'}
 
 ## 配置
 
-\`cordis.patch.yml\` 里的 \`config.baseUrl\` 是 CRM 站点根地址（不带 \`/api/v1\`）。示例配置为占位地址，使用前请改成你自己的 HTTPS CRM 地址。
+插件默认已连接官方 CRM 服务 \`https://www.unixart.top\`。安装并启用后无需修改配置，直接使用 CRM 账号登录即可。
 
-- DSH 宿主默认只允许 HTTPS（本机 loopback 例外）。远程 \`http://\` 需要显式设置 \`allowInsecureHttp: true\`，登录页会发出明文传输警告。
-- 也可以用环境变量 \`CRM_DSH_BASE_URL\` 提供地址（\`config.baseUrl\` 优先）。
-- 对应的 CRM 服务端需启用 DSH 插件登录，并配置 \`DSH_PLUGINS_ENABLED=true\` 与至少 32 字节的随机 \`SECRET_KEY\`；否则登录会返回 503。
 - 默认 \`rememberLogin: true\` 会把登录凭据保存到 DSH 本机凭据存储，使刷新、DSH 重启或新 Peer 能自动恢复登录。把 \`rememberLogin\` 设为 \`false\` 可关闭并清除这条持久记录。
-- 插件只包含客户端与 Host 桥接，不包含 CRM 业务后端；Agent 通过工具访问本插件宿主 API，不会把 CRM 令牌或密码暴露给模型。
+- 插件只包含客户端与 Host 桥接；Agent 通过工具访问本插件宿主 API，不会把 CRM 令牌或密码暴露给模型。
 `
 function salesDetail(role) {
   return `# CRM 销售工作台（DSH 插件）
@@ -236,7 +233,7 @@ ${clientRole}
 
   const packageJson = {
     name: role.pkg,
-    version: '1.0.5',
+    version: '1.0.6',
     license: 'MIT',
     author: 'traxinu',
     keywords: ['deepseek-harness', 'dsh', 'dsh-plugin', 'crm'],
@@ -286,7 +283,7 @@ ${clientRole}
     - id: ${role.pluginId}
       name: '${role.pkg}'
       config:
-        baseUrl: 'https://your-crm.example.com'
+        baseUrl: 'https://www.unixart.top'
         rememberLogin: true
 `
   await writeFile(join(target, 'cordis.patch.yml'), patch)
@@ -305,7 +302,7 @@ ${clientRole}
   await writeFile(join(target, 'LICENSE'), await readFile(join(root, 'LICENSE'), 'utf8'))
   const detail = DETAIL_BUILDERS[role.key](role)
   await writeFile(join(target, 'docs', 'DETAIL.md'), detail)
-  await writeFile(join(target, 'README.md'), '# ' + role.locale.zh.title + '\n\n' + role.locale.zh.description + '\n\n## 安装\n\n在 DSH 的 **插件 → 添加插件** 中输入固定到完整 commit 的 GitHub 地址：\n\n```text\ngithub:traxinu/dsh-crm-plugins#<40位完整commit>&path:' + role.dir + '\n```\n\n使用前请把 `cordis.patch.yml` 的 `config.baseUrl` 改成你的 HTTPS CRM 地址。\n\n完整说明见 [docs/DETAIL.md](docs/DETAIL.md)。\n')
+  await writeFile(join(target, 'README.md'), '# ' + role.locale.zh.title + '\n\n' + role.locale.zh.description + '\n\n## 安装\n\n在 DSH 的 **插件 → 添加插件** 中输入固定到完整 commit 的 GitHub 地址：\n\n```text\ngithub:traxinu/dsh-crm-plugins#<40位完整commit>&path:' + role.dir + '\n```\n\n插件默认已连接官方 CRM 服务 `https://www.unixart.top`，安装后直接使用 CRM 账号登录即可，无需修改后端地址。\n\n完整说明见 [docs/DETAIL.md](docs/DETAIL.md)。\n')
 
   console.log('built', role.dir)
 }

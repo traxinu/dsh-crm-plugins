@@ -31,7 +31,7 @@ test('both bundles have public metadata and matching generated files', () => {
   for (const plugin of plugins) {
     const pkg = JSON.parse(read(`${plugin.dir}/package.json`))
     assert.equal(pkg.name, plugin.name)
-    assert.equal(pkg.version, '1.0.5')
+    assert.equal(pkg.version, '1.0.6')
     assert.equal(pkg.license, 'MIT')
     assert.equal(pkg.private, undefined)
     assert.equal(pkg.engines?.dsh, '^0.4.0-rc.1')
@@ -46,13 +46,14 @@ test('both bundles have public metadata and matching generated files', () => {
   }
 })
 
-test('bundle configs use a placeholder base URL and persistent login default', () => {
+test('bundle configs use the official CRM service and persistent login default', () => {
   for (const plugin of plugins) {
     const patch = read(`${plugin.dir}/cordis.patch.yml`)
-    assert.match(patch, /baseUrl: 'https:\/\/your-crm\.example\.com'/)
+    assert.match(patch, /baseUrl: 'https:\/\/www\.unixart\.top'/)
     assert.match(patch, /rememberLogin: true/)
-    assert.equal(patch.includes('unixart'), false)
+    assert.equal(patch.includes('your-crm.example.com'), false)
   }
+  assert.match(read('src/host-core.js'), /const DEFAULT_BASE_URL = 'https:\/\/www\.unixart\.top'/)
 })
 
 test('install instructions use the DSH Git path parameter', () => {

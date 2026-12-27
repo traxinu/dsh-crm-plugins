@@ -14,7 +14,7 @@ import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { readFile, writeFile, rm } from 'node:fs/promises'
 
-const DEFAULT_BASE_URL = 'http://127.0.0.1:8000'
+const DEFAULT_BASE_URL = 'https://www.unixart.top'
 const DEFAULT_TIMEOUT_MS = 20000
 const MAX_BODY_BYTES = 1024 * 1024
 const MAX_PROMPT_CHARS = 40000

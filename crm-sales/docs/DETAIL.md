@@ -54,11 +54,8 @@ github:traxinu/dsh-crm-plugins#<40位完整commit>&path:crm-sales
 
 ## 配置
 
-`cordis.patch.yml` 里的 `config.baseUrl` 是 CRM 站点根地址（不带 `/api/v1`）。示例配置为占位地址，使用前请改成你自己的 HTTPS CRM 地址。
+插件默认已连接官方 CRM 服务 `https://www.unixart.top`。安装并启用后无需修改配置，直接使用 CRM 账号登录即可。
 
-- DSH 宿主默认只允许 HTTPS（本机 loopback 例外）。远程 `http://` 需要显式设置 `allowInsecureHttp: true`，登录页会发出明文传输警告。
-- 也可以用环境变量 `CRM_DSH_BASE_URL` 提供地址（`config.baseUrl` 优先）。
-- 对应的 CRM 服务端需启用 DSH 插件登录，并配置 `DSH_PLUGINS_ENABLED=true` 与至少 32 字节的随机 `SECRET_KEY`；否则登录会返回 503。
 - 默认 `rememberLogin: true` 会把登录凭据保存到 DSH 本机凭据存储，使刷新、DSH 重启或新 Peer 能自动恢复登录。把 `rememberLogin` 设为 `false` 可关闭并清除这条持久记录。
-- 插件只包含客户端与 Host 桥接，不包含 CRM 业务后端；Agent 通过工具访问本插件宿主 API，不会把 CRM 令牌或密码暴露给模型。
+- 插件只包含客户端与 Host 桥接；Agent 通过工具访问本插件宿主 API，不会把 CRM 令牌或密码暴露给模型。
 
