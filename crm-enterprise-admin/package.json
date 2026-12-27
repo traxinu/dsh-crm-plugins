@@ -1,0 +1,59 @@
+{
+  "name": "@traxinu/dsh-crm-enterprise-admin",
+  "version": "1.0.5",
+  "license": "MIT",
+  "author": "traxinu",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "crm"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/traxinu/dsh-crm-plugins.git",
+    "directory": "crm-enterprise-admin"
+  },
+  "homepage": "https://github.com/traxinu/dsh-crm-plugins/tree/main/crm-enterprise-admin#readme",
+  "bugs": {
+    "url": "https://github.com/traxinu/dsh-crm-plugins/issues"
+  },
+  "type": "module",
+  "description": "Enterprise admin workbench for team dashboards, members, opportunity stages, products and categories, with read-only Agent analysis of team performance and configuration health.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "lib",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-chat"
+      ]
+    }
+  }
+}

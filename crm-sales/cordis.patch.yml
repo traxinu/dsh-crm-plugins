@@ -1,0 +1,8 @@
+# DSH bundle patch: inserts the CRM plugin row.
+# baseUrl is the CRM site origin (no /api/v1 suffix). Production must use HTTPS.
+- insert:
+    - id: crm-sales
+      name: '@traxinu/dsh-crm-sales'
+      config:
+        baseUrl: 'https://your-crm.example.com'
+        rememberLogin: true

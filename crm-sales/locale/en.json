@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "CRM sales workbench",
+    "description": "Sales workbench for SELLER, MANAGER and ADMIN accounts: customers, contacts, partners, opportunities, follow-ups and tasks, with contextual read-only Agent tasks and a unified Agent panel.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "dsh-crm-plugins",
+  "version": "1.0.5",
+  "private": true,
+  "type": "module",
+  "description": "DSH CRM plugins: sales workbench and enterprise admin",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/traxinu/dsh-crm-plugins.git"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node test/host-smoke.mjs && node --test test/release.test.mjs"
+  }
+}

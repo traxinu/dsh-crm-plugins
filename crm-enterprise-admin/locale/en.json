@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "CRM enterprise admin",
+    "description": "Enterprise admin workbench for team dashboards, members, opportunity stages, products and categories, with read-only Agent analysis of team performance and configuration health.",
+    "detail": "docs/DETAIL.md"
+  }
+}
